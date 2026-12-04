@@ -208,7 +208,7 @@
         <div class="grid3" id="propGrid">
           <article class="prop prop--big prop--vertical" data-tipo="casa" data-bairro="rua-barao" data-faixa="300a500"
             data-preco="350000" data-modal-img="public/images/imoveis/casa-rua-barao-interna.jpg">
-            <figure><button class="fig-btn js-dossie" type="button" aria-label="Ver detalhes da casa na Rua Barão"><img
+            <figure><button class="fig-btn js-lightbox" type="button" aria-label="Ver detalhes da casa na Rua Barão"><img
                   src="public/images/imoveis/casa-rua-barao.jpg" alt="Casa na Rua Barão" loading="lazy"
                   onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO: casa
                   da Rua Barão, R$ 350 mil]</span></button><span class="sticker cut">Caiu R$ 150
@@ -218,7 +218,7 @@
               <h3>Casa na Rua Barão</h3>
               <p class="was">De R$ 500 mil</p>
               <p class="now">R$ 350 mil <small>R$ 150 mil abaixo</small></p>
-              <p class="why"><b>Oportunidade patrimonial:</b> negociação direta de inventário com R$ 150 mil abaixo da
+              <p class="why">Negociação direta de inventário com R$ 150 mil abaixo da
                 avaliação para pagamento à vista.</p>
               <p class="desc">Imóvel de alto potencial de valorização na Rua Barão. Condição exclusiva para quem busca
                 compra segura com ganho imediato de patrimônio.</p>
@@ -234,7 +234,7 @@
           </article>
 
           <article class="prop" data-tipo="casa" data-bairro="nova-caruaru" data-faixa="200a300" data-preco="279000">
-            <figure><button class="fig-btn js-dossie" type="button"
+            <figure><button class="fig-btn js-lightbox" type="button"
                 aria-label="Ver detalhes da casa em Nova Caruaru"><img src="public/images/imoveis/casa-nova-caruaru.jpg"
                   alt="Casa em Nova Caruaru com terreno ao lado" loading="lazy"
                   onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO: casa
@@ -261,7 +261,7 @@
           </article>
 
           <article class="prop" data-tipo="terreno" data-bairro="rendeiras" data-faixa="ate200" data-preco="200000">
-            <figure><button class="fig-btn js-dossie" type="button"
+            <figure><button class="fig-btn js-lightbox" type="button"
                 aria-label="Ver detalhes do terreno na Rendeiras"><img src="public/images/imoveis/terreno-rendeiras.jpg"
                   alt="Terreno na Rendeiras 10x20" loading="lazy"
                   onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO:
@@ -288,7 +288,7 @@
 
           <article class="prop" data-tipo="casa" data-bairro="jardins-dos-ipes" data-faixa="200a300"
             data-preco="290000">
-            <figure><button class="fig-btn js-dossie" type="button"
+            <figure><button class="fig-btn js-lightbox" type="button"
                 aria-label="Ver detalhes da casa no Jardins dos Ipês"><img
                   src="public/images/imoveis/casa-jardins-dos-ipes.jpg" alt="Casa no Condomínio Jardins dos Ipês"
                   loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph"
@@ -313,7 +313,7 @@
           </article>
 
           <article class="prop" data-tipo="terreno" data-bairro="outros" data-faixa="consulta" data-preco="0">
-            <figure><button class="fig-btn js-dossie" type="button"
+            <figure><button class="fig-btn js-lightbox" type="button"
                 aria-label="Ver detalhes dos lotes no Boa Ventura"><img
                   src="public/images/imoveis/loteamento-boa-ventura.jpg" alt="Loteamento Boa Ventura" loading="lazy"
                   onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO:
@@ -340,7 +340,7 @@
           </article>
 
           <article class="prop" data-tipo="casa" data-bairro="outros" data-faixa="acima500" data-preco="1300000">
-            <figure><button class="fig-btn js-dossie" type="button"
+            <figure><button class="fig-btn js-lightbox" type="button"
                 aria-label="Ver detalhes da casa grande de R$ 1,3 milhão"><img
                   src="public/images/imoveis/casa-alto-padrao-caruaru.jpg" alt="Casa de alto padrão em Caruaru"
                   loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph"
@@ -714,6 +714,14 @@
     </div>
   </div>
 
+  <!-- Lightbox fullscreen para fotos dos imóveis -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lbClose" type="button" aria-label="Fechar foto em tela cheia">×</button>
+    <div class="lightbox-stage" role="dialog" aria-modal="true" aria-label="Visualização da foto em tela cheia">
+      <img class="lightbox-img" id="lbImg" src="" alt="" />
+    </div>
+  </div>
+
   <script>
     window.dataLayer = window.dataLayer || [];
     function track(name, data) {
@@ -823,6 +831,14 @@
     }
   </script>
 
+  <!-- Lightbox fullscreen para fotos dos imóveis -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lbClose" type="button" aria-label="Fechar foto em tela cheia">×</button>
+    <div class="lightbox-stage" role="dialog" aria-modal="true" aria-label="Visualização da foto em tela cheia">
+      <img class="lightbox-img" id="lbImg" src="" alt="" />
+    </div>
+  </div>
+
   <script>
     /* ---------- Complementos de interface (aditivos, não alteram a lógica acima) ---------- */
     (function () {
@@ -906,10 +922,60 @@
       }
       document.querySelectorAll('#propGrid .prop').forEach(function (card) {
         card.querySelectorAll('.js-dossie').forEach(function (btn) { btn.addEventListener('click', function () { openDossie(card); }); });
+        card.querySelectorAll('.js-lightbox').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var img = btn.querySelector('img:not([hidden])');
+            if (img && img.src) { openLightbox(img.getAttribute('src'), img.getAttribute('alt') || txt(card, 'h3')); }
+          });
+        });
       });
+      document.getElementById('dMedia').addEventListener('click', function (e) {
+        var img = e.target.closest('img');
+        if (img && !img.hidden && img.getAttribute('src')) {
+          openLightbox(img.getAttribute('src'), img.getAttribute('alt') || '');
+        }
+      });
+
+      /* Lightbox fullscreen responsivo para fotos dos cards */
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbClose = document.getElementById('lbClose');
+      var lbLastFocus = null;
+      function openLightbox(src, alt) {
+        if (!lb || !lbImg || !src) return;
+        lbLastFocus = document.activeElement;
+        lbImg.src = src;
+        lbImg.alt = alt || 'Foto do imóvel';
+        lb.hidden = false;
+        requestAnimationFrame(function () { lb.classList.add('open'); });
+        document.body.style.overflow = 'hidden';
+        if (lbClose) lbClose.focus();
+      }
+      function closeLightbox() {
+        if (!lb || lb.hidden) return;
+        lb.classList.remove('open');
+        if (modal.hidden) { document.body.style.overflow = ''; }
+        setTimeout(function () {
+          lb.hidden = true;
+          if (lbImg) lbImg.src = '';
+        }, reduce ? 0 : 180);
+        if (lbLastFocus && lbLastFocus.focus) { lbLastFocus.focus(); }
+      }
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lb) {
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb || e.target.classList.contains('lightbox-stage')) { closeLightbox(); }
+        });
+      }
+
       document.getElementById('dClose').addEventListener('click', closeDossie);
       modal.addEventListener('click', function (e) { if (e.target === modal) { closeDossie(); } });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) { closeDossie(); } });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (lb && !lb.hidden) { closeLightbox(); return; }
+          if (!modal.hidden) { closeDossie(); }
+        }
+      });
       document.getElementById('dSim').addEventListener('click', function () {
         if (!currentPreco) { return; }
         var v = Math.min(Math.max(currentPreco, +elValor.min), +elValor.max);
