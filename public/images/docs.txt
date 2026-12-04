@@ -1,0 +1,21 @@
+Nomes exatos para colocar em cada pasta:
+
+public/images/imoveis/ (1200 × 800 px, horizontal):
+casa-rua-barao.jpg
+casa-nova-caruaru.jpg
+terreno-rendeiras.jpg
+casa-jardins-dos-ipes.jpg
+loteamento-aru.jpg
+casa-alto-padrao-caruaru.jpg
+
+public/images/bairros/ (1000 × 625 px, horizontal):
+nova-caruaru.jpg
+rendeiras.jpg
+jardins-dos-ipes.jpg
+salgado-rua-barao.jpg
+
+public/images/sobre/ (960 × 1200 px, vertical 4:5):
+roni-corpo-inteiro.jpg
+
+public/images/depoimentos/ (800 × 1000 px, vertical):
+print-1.jpg, print-2.jpg, print-3.jpg
