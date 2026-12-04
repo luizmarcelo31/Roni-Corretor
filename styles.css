@@ -2330,7 +2330,9 @@ footer.site {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: center
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none
 }
 
 .lightbox-img {
@@ -2340,7 +2342,17 @@ footer.site {
   height: auto;
   object-fit: contain;
   display: block;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .55)
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transform-origin: center center;
+  will-change: transform
+}
+
+.lightbox-img.is-zoomed {
+  cursor: zoom-out
 }
 
 .lightbox-close {

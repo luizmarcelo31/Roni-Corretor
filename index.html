@@ -208,7 +208,7 @@
         <div class="grid3" id="propGrid">
           <article class="prop prop--big prop--vertical" data-tipo="casa" data-bairro="rua-barao" data-faixa="300a500"
             data-preco="350000" data-modal-img="public/images/imoveis/casa-rua-barao-interna.jpg">
-            <figure><button class="fig-btn js-lightbox" type="button" aria-label="Ver detalhes da casa na Rua Barão"><img
+            <figure><button class="fig-btn js-dossie" type="button" aria-label="Ver detalhes da casa na Rua Barão"><img
                   src="public/images/imoveis/casa-rua-barao.jpg" alt="Casa na Rua Barão" loading="lazy"
                   onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO: casa
                   da Rua Barão, R$ 350 mil]</span></button><span class="sticker cut">Caiu R$ 150
@@ -234,7 +234,7 @@
           </article>
 
           <article class="prop" data-tipo="casa" data-bairro="nova-caruaru" data-faixa="200a300" data-preco="279000">
-            <figure><button class="fig-btn js-lightbox" type="button"
+            <figure><button class="fig-btn js-dossie" type="button"
                 aria-label="Ver detalhes da casa em Nova Caruaru"><img src="public/images/imoveis/casa-nova-caruaru.jpg"
                   alt="Casa em Nova Caruaru com terreno ao lado" loading="lazy"
                   onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO: casa
@@ -261,7 +261,7 @@
           </article>
 
           <article class="prop" data-tipo="terreno" data-bairro="rendeiras" data-faixa="ate200" data-preco="200000">
-            <figure><button class="fig-btn js-lightbox" type="button"
+            <figure><button class="fig-btn js-dossie" type="button"
                 aria-label="Ver detalhes do terreno na Rendeiras"><img src="public/images/imoveis/terreno-rendeiras.jpg"
                   alt="Terreno na Rendeiras 10x20" loading="lazy"
                   onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO:
@@ -288,7 +288,7 @@
 
           <article class="prop" data-tipo="casa" data-bairro="jardins-dos-ipes" data-faixa="200a300"
             data-preco="290000">
-            <figure><button class="fig-btn js-lightbox" type="button"
+            <figure><button class="fig-btn js-dossie" type="button"
                 aria-label="Ver detalhes da casa no Jardins dos Ipês"><img
                   src="public/images/imoveis/casa-jardins-dos-ipes.jpg" alt="Casa no Condomínio Jardins dos Ipês"
                   loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph"
@@ -313,7 +313,7 @@
           </article>
 
           <article class="prop" data-tipo="terreno" data-bairro="outros" data-faixa="consulta" data-preco="0">
-            <figure><button class="fig-btn js-lightbox" type="button"
+            <figure><button class="fig-btn js-dossie" type="button"
                 aria-label="Ver detalhes dos lotes no Boa Ventura"><img
                   src="public/images/imoveis/loteamento-boa-ventura.jpg" alt="Loteamento Boa Ventura" loading="lazy"
                   onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO:
@@ -340,7 +340,7 @@
           </article>
 
           <article class="prop" data-tipo="casa" data-bairro="outros" data-faixa="acima500" data-preco="1300000">
-            <figure><button class="fig-btn js-lightbox" type="button"
+            <figure><button class="fig-btn js-dossie" type="button"
                 aria-label="Ver detalhes da casa grande de R$ 1,3 milhão"><img
                   src="public/images/imoveis/casa-alto-padrao-caruaru.jpg" alt="Casa de alto padrão em Caruaru"
                   loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph"
@@ -922,12 +922,6 @@
       }
       document.querySelectorAll('#propGrid .prop').forEach(function (card) {
         card.querySelectorAll('.js-dossie').forEach(function (btn) { btn.addEventListener('click', function () { openDossie(card); }); });
-        card.querySelectorAll('.js-lightbox').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var img = btn.querySelector('img:not([hidden])');
-            if (img && img.src) { openLightbox(img.getAttribute('src'), img.getAttribute('alt') || txt(card, 'h3')); }
-          });
-        });
       });
       document.getElementById('dMedia').addEventListener('click', function (e) {
         var img = e.target.closest('img');
@@ -936,14 +930,54 @@
         }
       });
 
-      /* Lightbox fullscreen responsivo para fotos dos cards */
+      /* Lightbox fullscreen responsivo com zoom de 2 toques */
       var lb = document.getElementById('lightbox');
       var lbImg = document.getElementById('lbImg');
       var lbClose = document.getElementById('lbClose');
       var lbLastFocus = null;
+      var lbZoomed = false, lbScale = 2.2, lbPanX = 0, lbPanY = 0;
+      var lbLastTap = 0, lbDragging = false, lbMoved = false, lbStartX = 0, lbStartY = 0, lbBaseX = 0, lbBaseY = 0;
+
+      function applyLbTransform(animate) {
+        if (!lbImg) return;
+        lbImg.style.transition = animate ? 'transform .22s ease' : 'none';
+        if (lbZoomed) {
+          lbImg.classList.add('is-zoomed');
+          lbImg.style.transform = 'translate3d(' + lbPanX + 'px, ' + lbPanY + 'px, 0) scale(' + lbScale + ')';
+        } else {
+          lbImg.classList.remove('is-zoomed');
+          lbImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        }
+      }
+      function clampLbPan() {
+        if (!lbImg) return;
+        var maxX = Math.max(0, (lbImg.offsetWidth * (lbScale - 1)) / 2);
+        var maxY = Math.max(0, (lbImg.offsetHeight * (lbScale - 1)) / 2);
+        lbPanX = Math.max(-maxX, Math.min(maxX, lbPanX));
+        lbPanY = Math.max(-maxY, Math.min(maxY, lbPanY));
+      }
+      function toggleLbZoom(clientX, clientY) {
+        if (!lbImg) return;
+        if (!lbZoomed) {
+          var rect = lbImg.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          lbPanX = (cx - clientX) * (lbScale - 1);
+          lbPanY = (cy - clientY) * (lbScale - 1);
+          lbZoomed = true;
+          clampLbPan();
+        } else {
+          lbZoomed = false;
+          lbPanX = 0;
+          lbPanY = 0;
+        }
+        applyLbTransform(true);
+      }
       function openLightbox(src, alt) {
         if (!lb || !lbImg || !src) return;
         lbLastFocus = document.activeElement;
+        lbZoomed = false; lbPanX = 0; lbPanY = 0;
+        applyLbTransform(false);
         lbImg.src = src;
         lbImg.alt = alt || 'Foto do imóvel';
         lb.hidden = false;
@@ -954,12 +988,54 @@
       function closeLightbox() {
         if (!lb || lb.hidden) return;
         lb.classList.remove('open');
+        lbZoomed = false; lbPanX = 0; lbPanY = 0;
+        applyLbTransform(false);
         if (modal.hidden) { document.body.style.overflow = ''; }
         setTimeout(function () {
           lb.hidden = true;
           if (lbImg) lbImg.src = '';
         }, reduce ? 0 : 180);
         if (lbLastFocus && lbLastFocus.focus) { lbLastFocus.focus(); }
+      }
+      if (lbImg) {
+        lbImg.addEventListener('dblclick', function (e) {
+          e.preventDefault();
+          toggleLbZoom(e.clientX, e.clientY);
+        });
+        lbImg.addEventListener('touchstart', function (e) {
+          if (e.touches.length === 1 && lbZoomed) {
+            lbDragging = true;
+            lbMoved = false;
+            lbStartX = e.touches[0].clientX;
+            lbStartY = e.touches[0].clientY;
+            lbBaseX = lbPanX;
+            lbBaseY = lbPanY;
+          }
+        }, { passive: true });
+        lbImg.addEventListener('touchmove', function (e) {
+          if (!lbDragging || !lbZoomed || e.touches.length !== 1) return;
+          var dx = e.touches[0].clientX - lbStartX;
+          var dy = e.touches[0].clientY - lbStartY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) lbMoved = true;
+          lbPanX = lbBaseX + dx;
+          lbPanY = lbBaseY + dy;
+          clampLbPan();
+          applyLbTransform(false);
+        }, { passive: true });
+        lbImg.addEventListener('touchend', function (e) {
+          lbDragging = false;
+          if (lbMoved) { lbMoved = false; return; }
+          if (e.changedTouches && e.changedTouches.length === 1) {
+            var now = Date.now();
+            if (now - lbLastTap < 320) {
+              e.preventDefault();
+              lbLastTap = 0;
+              toggleLbZoom(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+            } else {
+              lbLastTap = now;
+            }
+          }
+        });
       }
       if (lbClose) lbClose.addEventListener('click', closeLightbox);
       if (lb) {
