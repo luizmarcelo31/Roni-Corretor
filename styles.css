@@ -870,6 +870,24 @@ section {
   color: #fff
 }
 
+.sticker.reserved {
+  background: var(--ocre);
+  color: #fff
+}
+
+.sticker.sold {
+  background: #2C2D2B;
+  color: #fff
+}
+
+.prop--sold .fig-btn img {
+  filter: grayscale(.55) opacity(.78)
+}
+
+.prop--sold .now {
+  color: var(--muted)
+}
+
 .prop-body {
   padding: 16px 18px 18px;
   display: flex;
@@ -1739,6 +1757,12 @@ footer.site {
     }
   }
 
+  .modal-media {
+    position: relative;
+    overflow: hidden;
+    background: var(--palha)
+  }
+
   .modal-media .ph,
   .modal-media img {
     height: 100%;
@@ -1747,7 +1771,128 @@ footer.site {
     display: block;
     min-height: 240px;
     border-radius: 0;
-    border-width: 0
+    border-width: 0;
+    cursor: zoom-in
+  }
+
+  .modal-gallery {
+    position: relative;
+    width: 100%;
+    height: 100%
+  }
+
+  .modal-gal-slide {
+    width: 100%;
+    height: 100%;
+    display: none
+  }
+
+  .modal-gal-slide.active {
+    display: block
+  }
+
+  .modal-gal-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    border: 1px solid rgba(255, 255, 255, .28);
+    background: rgba(15, 18, 16, .58);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s ease
+  }
+
+  .modal-gal-btn:hover {
+    background: rgba(15, 18, 16, .82)
+  }
+
+  .modal-gal-btn.prev {
+    left: 10px
+  }
+
+  .modal-gal-btn.next {
+    right: 10px
+  }
+
+  .modal-gal-count {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 3;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(15, 18, 16, .72);
+    color: #fff
+  }
+
+  .modal-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px
+  }
+
+  .modal-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--tinta);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease
+  }
+
+  .modal-tool:hover {
+    border-color: var(--mata);
+    color: var(--mata)
+  }
+
+  .modal-tool svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none
+  }
+
+  .modal-map {
+    margin-top: 4px;
+    border: 1px solid var(--line);
+    background: var(--palha)
+  }
+
+  .modal-map iframe {
+    display: block;
+    width: 100%;
+    height: 190px;
+    border: 0
+  }
+
+  .modal-map-note {
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border-top: 1px solid var(--line)
   }
 
   .modal-body {
@@ -2379,4 +2524,52 @@ footer.site {
 .lightbox-close:hover {
   background: rgba(255, 255, 255, .18);
   border-color: rgba(255, 255, 255, .55)
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 202;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(20, 22, 21, .72);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s ease, border-color .15s ease
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, .18);
+  border-color: rgba(255, 255, 255, .55)
+}
+
+.lightbox-prev {
+  left: calc(12px + env(safe-area-inset-left))
+}
+
+.lightbox-next {
+  right: calc(12px + env(safe-area-inset-right))
+}
+
+.lightbox-count {
+  position: fixed;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 202;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(20, 22, 21, .75);
+  border: 1px solid rgba(255, 255, 255, .2)
 }

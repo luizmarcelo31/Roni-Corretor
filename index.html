@@ -44,6 +44,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;600;700&display=swap"
     rel="stylesheet">
+  <link rel="canonical" href="https://ronicorretor.vercel.app/" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -111,9 +112,9 @@
             de alguma casa por aí.</p>
           <div class="hero-stats">
             <div><b data-count="100" data-suffix="+">100+</b><span>imóveis na vitrine</span></div>
-            <div><b data-count="15.5" data-dec="1" data-suffix=" mil">15,5 mil</b><span>seguidores no Instagram</span>
+            <div><b data-count="15" data-suffix=" mil+">15 mil+</b><span>seguidores no Instagram</span>
             </div>
-            <div><b data-count="344">344</b><span>vídeos publicados</span></div>
+            <div><b data-count="300" data-suffix="+">300+</b><span>vídeos publicados</span></div>
           </div>
         </div>
         <div class="hero-carousel" id="heroCarousel" aria-label="Vídeos do Roni">
@@ -124,8 +125,8 @@
               </ol>
               <div class="carousel-inner">
                 <div class="carousel-item active">
-                  <video class="d-block w-100" src="public/videos/video-1.mp4" autoplay muted loop playsinline
-                    preload="auto"></video>
+                  <video class="d-block w-100" src="public/videos/video-1.mp4" poster="public/videos/video-1-capa.jpg"
+                    autoplay muted loop playsinline preload="metadata"></video>
                 </div>
               </div>
               <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev"
@@ -206,166 +207,11 @@
         <p class="count" id="resultCount" role="status"></p>
 
         <div class="grid3" id="propGrid">
-          <article class="prop prop--big prop--vertical" data-tipo="casa" data-bairro="rua-barao" data-faixa="300a500"
-            data-preco="350000" data-modal-img="public/images/imoveis/casa-rua-barao-interna.jpg">
-            <figure><button class="fig-btn js-dossie" type="button" aria-label="Ver detalhes da casa na Rua Barão"><img
-                  src="public/images/imoveis/casa-rua-barao.jpg" alt="Casa na Rua Barão" loading="lazy"
-                  onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO: casa
-                  da Rua Barão, R$ 350 mil]</span></button><span class="sticker cut">Caiu R$ 150
-                mil</span></figure>
-            <div class="prop-body">
-              <span class="where">Salgado · Caruaru</span>
-              <h3>Casa na Rua Barão</h3>
-              <p class="was">De R$ 500 mil</p>
-              <p class="now">R$ 350 mil <small>R$ 150 mil abaixo</small></p>
-              <p class="why">Negociação direta de inventário com R$ 150 mil abaixo da
-                avaliação para pagamento à vista.</p>
-              <p class="desc">Imóvel de alto potencial de valorização na Rua Barão. Condição exclusiva para quem busca
-                compra segura com ganho imediato de patrimônio.</p>
-              <div class="specs"><span>Casa</span><span>Somente à vista</span></div>
-              <div class="prop-actions">
-                <a class="btn btn-mata wa-link" data-track="click_whatsapp_imovel"
-                  data-imovel="Casa Rua Barão R$ 350 mil" target="_blank" rel="noopener"
-                  href="https://wa.me/5581991556152?text=Oi%20Roni!%20Vi%20no%20site%20a%20casa%20da%20Rua%20Bar%C3%A3o%20de%20R%24%20500%20mil%20por%20R%24%20350%20mil%20(s%C3%B3%20%C3%A0%20vista).%20Me%20passa%20os%20detalhes.">Quero
-                  os detalhes</a>
-                <button class="btn btn-line js-dossie" type="button">Ver mais</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="prop" data-tipo="casa" data-bairro="nova-caruaru" data-faixa="200a300" data-preco="279000">
-            <figure><button class="fig-btn js-dossie" type="button"
-                aria-label="Ver detalhes da casa em Nova Caruaru"><img src="public/images/imoveis/casa-nova-caruaru.jpg"
-                  alt="Casa em Nova Caruaru com terreno ao lado" loading="lazy"
-                  onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO: casa
-                  em
-                  Nova Caruaru, R$ 279 mil]</span></button><span class="sticker cut">Caiu R$ 16 mil</span></figure>
-            <div class="prop-body">
-              <span class="where">Nova Caruaru</span>
-              <h3>Casa em Nova Caruaru com terreno ao lado</h3>
-              <p class="was">De R$ 295 mil</p>
-              <p class="now">R$ 279 mil <small>R$ 16 mil a menos</small></p>
-              <p class="why"><b>Diferencial raro:</b> casa pronta com terreno vizinho incluso na escritura.</p>
-              <p class="desc">Espaço de sobra para área gourmet, piscina ou ampliação futura, com R$ 16 mil de redução
-                no
-                valor atual.</p>
-              <div class="specs"><span>Casa</span><span>Terreno ao lado incluso</span></div>
-              <div class="prop-actions">
-                <a class="btn btn-mata wa-link" data-track="click_whatsapp_imovel"
-                  data-imovel="Casa Nova Caruaru R$ 279 mil" target="_blank" rel="noopener"
-                  href="https://wa.me/5581991556152?text=Oi%20Roni!%20Vi%20no%20site%20a%20casa%20em%20Nova%20Caruaru%20de%20R%24%20295%20mil%20por%20R%24%20279%20mil.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F%20Me%20manda%20o%20v%C3%ADdeo%20dela.">Quero
-                  o vídeo</a>
-                <button class="btn btn-line js-dossie" type="button">Ver mais</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="prop" data-tipo="terreno" data-bairro="rendeiras" data-faixa="ate200" data-preco="200000">
-            <figure><button class="fig-btn js-dossie" type="button"
-                aria-label="Ver detalhes do terreno na Rendeiras"><img src="public/images/imoveis/terreno-rendeiras.jpg"
-                  alt="Terreno na Rendeiras 10x20" loading="lazy"
-                  onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO:
-                  terreno
-                  na Rendeiras, 10×20]</span></button><span class="sticker">10 × 20</span></figure>
-            <div class="prop-body">
-              <span class="where">Rendeiras</span>
-              <h3>Terreno na Rendeiras, 10x20</h3>
-              <p class="was">&nbsp;</p>
-              <p class="now">R$ 200 mil</p>
-              <p class="desc">Lote plano de 200 m² em região residencial consolidada. Ideal para construir um projeto
-                sob
-                medida ou investir em valorização.</p>
-              <div class="specs"><span>10 × 20 · 200 m²</span><span>Terreno</span></div>
-              <div class="prop-actions">
-                <a class="btn btn-mata wa-link" data-track="click_whatsapp_imovel"
-                  data-imovel="Terreno Rendeiras R$ 200 mil" target="_blank" rel="noopener"
-                  href="https://wa.me/5581991556152?text=Oi%20Roni!%20Vi%20no%20site%20o%20terreno%20nas%20Rendeiras%20(10x20)%20por%20R%24%20200%20mil.%20Pode%20me%20mandar%20a%20localiza%C3%A7%C3%A3o%20e%20mais%20fotos%3F">Quero
-                  a localização</a>
-                <button class="btn btn-line js-dossie" type="button">Ver mais</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="prop" data-tipo="casa" data-bairro="jardins-dos-ipes" data-faixa="200a300"
-            data-preco="290000">
-            <figure><button class="fig-btn js-dossie" type="button"
-                aria-label="Ver detalhes da casa no Jardins dos Ipês"><img
-                  src="public/images/imoveis/casa-jardins-dos-ipes.jpg" alt="Casa no Condomínio Jardins dos Ipês"
-                  loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph"
-                  hidden>[FOTO: casa no Cond. Jardins dos Ipês, R$ 290 mil]</span></button><span
-                class="sticker">Condomínio</span></figure>
-            <div class="prop-body">
-              <span class="where">Cond. Jardins dos Ipês</span>
-              <h3>Casa no Condomínio Jardins dos Ipês</h3>
-              <p class="was">&nbsp;</p>
-              <p class="now">R$ 290 mil</p>
-              <p class="desc">Segurança de condomínio fechado e portaria 24h abaixo de R$ 300 mil — combinação rara e
-                muito procurada por famílias.</p>
-              <div class="specs"><span>Casa</span><span>Condomínio fechado</span></div>
-              <div class="prop-actions">
-                <a class="btn btn-mata wa-link" data-track="click_whatsapp_imovel"
-                  data-imovel="Casa Jardins dos Ipês R$ 290 mil" target="_blank" rel="noopener"
-                  href="https://wa.me/5581991556152?text=Oi%20Roni!%20Vi%20no%20site%20a%20casa%20no%20Condom%C3%ADnio%20Jardins%20dos%20Ip%C3%AAs%20por%20R%24%20290%20mil.%20Me%20manda%20o%20v%C3%ADdeo%20e%20as%20condi%C3%A7%C3%B5es.">Quero
-                  o vídeo</a>
-                <button class="btn btn-line js-dossie" type="button">Ver mais</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="prop" data-tipo="terreno" data-bairro="outros" data-faixa="consulta" data-preco="0">
-            <figure><button class="fig-btn js-dossie" type="button"
-                aria-label="Ver detalhes dos lotes no Boa Ventura"><img
-                  src="public/images/imoveis/loteamento-boa-ventura.jpg" alt="Loteamento Boa Ventura" loading="lazy"
-                  onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO:
-                  Loteamento Boa Ventura]</span></button><span class="sticker cut">Restam 3</span></figure>
-            <div class="prop-body">
-              <span class="where">Loteamento Boa Ventura</span>
-              <h3>Lotes no Boa Ventura</h3>
-              <p class="was">&nbsp;</p>
-              <p class="now">Sob consulta</p>
-              <p class="why"><b>Disponibilidade final:</b> de 130 unidades lançadas, restam apenas 3 lotes disponíveis.
-              </p>
-              <p class="desc">Última janela para garantir unidade no loteamento antes do encerramento da tabela.
-                Solicite
-                o mapa atualizado pelo WhatsApp.</p>
-              <div class="specs"><span>Lote</span><span>Últimas unidades</span></div>
-              <div class="prop-actions">
-                <a class="btn btn-mata wa-link" data-track="click_whatsapp_imovel"
-                  data-imovel="Lotes Boa Ventura - restam 3" target="_blank" rel="noopener"
-                  href="https://wa.me/5581991556152?text=Oi%20Roni!%20Vi%20no%20site%20que%20restam%203%20lotes%20no%20Boa%20Ventura.%20Qual%20o%20valor%20e%20as%20condi%C3%A7%C3%B5es%20deles%3F">Consultar
-                  os lotes</a>
-                <button class="btn btn-line js-dossie" type="button">Ver mais</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="prop" data-tipo="casa" data-bairro="outros" data-faixa="acima500" data-preco="1300000">
-            <figure><button class="fig-btn js-dossie" type="button"
-                aria-label="Ver detalhes da casa grande de R$ 1,3 milhão"><img
-                  src="public/images/imoveis/casa-alto-padrao-caruaru.jpg" alt="Casa de alto padrão em Caruaru"
-                  loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph"
-                  hidden>[FOTO: casa grande, R$ 1,3 milhão]</span></button><span class="sticker cut">Caiu R$ 300
-                mil</span></figure>
-            <div class="prop-body">
-              <span class="where">Caruaru</span>
-              <h3>Casa grande com R$ 300 mil de desconto</h3>
-              <p class="was">De R$ 1,6 milhão</p>
-              <p class="now">R$ 1,3 milhão <small>R$ 300 mil a menos</small></p>
-              <p class="why"><b>Redução expressiva:</b> R$ 300 mil de ajuste sobre o valor inicial de R$ 1,6 milhão.</p>
-              <p class="desc">Residência de alto padrão com condição diferenciada de fechamento — uma oportunidade
-                pontual
-                fora da curva de mercado.</p>
-              <div class="specs"><span>Casa</span><span>Acima de R$ 1 milhão</span></div>
-              <div class="prop-actions">
-                <a class="btn btn-mata wa-link" data-track="click_whatsapp_imovel" data-imovel="Casa R$ 1,3 milhão"
-                  target="_blank" rel="noopener"
-                  href="https://wa.me/5581991556152?text=Oi%20Roni!%20Vi%20no%20site%20a%20casa%20de%20R%24%201%2C6%20milh%C3%A3o%20por%20R%24%201%2C3%20milh%C3%A3o.%20Quero%20conhecer.">Quero
-                  conhecer</a>
-                <button class="btn btn-line js-dossie" type="button">Ver mais</button>
-              </div>
-            </div>
-          </article>
+          <!-- Os cards são montados a partir de imoveis.js (edite os imóveis lá) -->
         </div>
+        <noscript>
+          <p class="note">Para ver a vitrine, ative o JavaScript do navegador ou chame o Roni no WhatsApp: (81) 99155-6152.</p>
+        </noscript>
 
         <div class="empty" id="emptyState" hidden>
           <b>Nada nessa combinação agora</b>
@@ -421,7 +267,7 @@
         <div class="about">
           <div class="about-photo" data-rv><img src="public/images/sobre/roni-corpo-inteiro.jpg"
               alt="Roni Oliveira corretor de imóveis em Caruaru" loading="lazy"
-              onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><span class="ph" hidden>[FOTO: Roni em
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='public/images/roni-portrait.jpg';}else{this.hidden=true;this.nextElementSibling.hidden=false}" /><span class="ph" hidden>[FOTO: Roni em
               pé, de corpo inteiro ou meio corpo, de preferência gravando dentro de um imóvel]</span></div>
           <div data-rv>
             <p class="label">Quem é o Roni</p>
@@ -701,6 +547,21 @@
         <p class="why" id="dWhy" hidden></p>
         <p class="desc" id="dDesc"></p>
         <div class="specs" id="dSpecs"></div>
+        <div class="modal-tools">
+          <button class="modal-tool" id="dShare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.6" y1="13.5" x2="15.4" y2="17.5" />
+              <line x1="15.4" y1="6.5" x2="8.6" y2="10.5" />
+            </svg><span id="dShareTxt">Compartilhar imóvel</span></button>
+          <button class="modal-tool" id="dMapBtn" type="button" aria-expanded="false" aria-controls="dMap"><svg
+              viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg><span>Ver a região no mapa</span></button>
+        </div>
+        <div class="modal-map" id="dMap" hidden></div>
         <div class="modal-ctas">
           <a class="btn btn-wa wa-link" id="dWa" data-track="click_whatsapp_detalhes" target="_blank" rel="noopener"
             href="https://wa.me/5581991556152"><svg class="ic-wa" viewBox="0 0 448 512" aria-hidden="true"
@@ -717,11 +578,15 @@
   <!-- Lightbox fullscreen para fotos dos imóveis -->
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox-close" id="lbClose" type="button" aria-label="Fechar foto em tela cheia">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lbPrev" type="button" aria-label="Foto anterior" hidden>‹</button>
     <div class="lightbox-stage" role="dialog" aria-modal="true" aria-label="Visualização da foto em tela cheia">
       <img class="lightbox-img" id="lbImg" src="" alt="" />
     </div>
+    <button class="lightbox-nav lightbox-next" id="lbNext" type="button" aria-label="Próxima foto" hidden>›</button>
+    <span class="lightbox-count" id="lbCount" hidden></span>
   </div>
 
+  <script src="imoveis.js"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function track(name, data) {
@@ -729,6 +594,89 @@
       window.dataLayer.push(payload);
       if (window.fbq) { try { window.fbq('trackCustom', name, data || {}); } catch (e) { } }
     }
+    function esc(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function waUrl(msg) { return 'https://wa.me/5581991556152?text=' + encodeURIComponent(msg || ''); }
+
+    /* ---------- Vitrine e SEO montados a partir de imoveis.js ---------- */
+    var IMOVEIS_ORDENADOS = (window.IMOVEIS || []).slice().sort(function (a, b) {
+      return (a.status === 'vendido' ? 1 : 0) - (b.status === 'vendido' ? 1 : 0);
+    });
+    var IMOVEL_POR_SLUG = {};
+    IMOVEIS_ORDENADOS.forEach(function (it) { IMOVEL_POR_SLUG[it.slug] = it; });
+
+    (function renderImoveis() {
+      var grid = document.getElementById('propGrid');
+      if (!grid) return;
+      grid.innerHTML = IMOVEIS_ORDENADOS.map(function (it) {
+        var sold = it.status === 'vendido';
+        var reserved = it.status === 'reservado';
+        var cls = 'prop' + (it.destaque ? ' prop--big prop--vertical' : '') + (sold ? ' prop--sold' : '');
+        var capa = (it.fotos && it.fotos[0]) || '';
+        var seloHtml = '';
+        if (sold) { seloHtml = '<span class="sticker sold">Vendido</span>'; }
+        else if (reserved) { seloHtml = '<span class="sticker reserved">Reservado</span>'; }
+        else if (it.selo && it.selo.texto) {
+          seloHtml = '<span class="sticker' + (it.selo.corte ? ' cut' : '') + '">' + esc(it.selo.texto) + '</span>';
+        }
+        var wasHtml = it.precoAntigo ? esc(it.precoAntigo) : '&nbsp;';
+        var notaHtml = it.precoNota ? ' <small>' + esc(it.precoNota) + '</small>' : '';
+        var whyHtml = '';
+        if (it.diferencial && it.diferencial.texto) {
+          whyHtml = '<p class="why">' + (it.diferencial.titulo ? '<b>' + esc(it.diferencial.titulo) + ':</b> ' : '') + esc(it.diferencial.texto) + '</p>';
+        }
+        var specsHtml = (it.specs || []).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('');
+        var waMsg = sold
+          ? 'Oi Roni! Vi no site que o imóvel "' + it.titulo + '" já foi vendido. Tem algum parecido nessa faixa?'
+          : ((it.whatsapp && it.whatsapp.mensagem) || 'Oi Roni! Tenho interesse em: ' + it.titulo);
+        var waLabel = sold ? 'Ver parecidos' : ((it.whatsapp && it.whatsapp.botao) || 'Quero os detalhes');
+
+        return '<article class="' + cls + '" data-slug="' + esc(it.slug) + '" data-status="' + esc(it.status || 'disponivel') + '" data-tipo="' + esc(it.tipo) + '" data-bairro="' + esc(it.bairro) + '" data-faixa="' + esc(it.faixa) + '" data-preco="' + esc(it.preco || 0) + '">'
+          + '<figure><button class="fig-btn js-dossie" type="button" aria-label="Ver detalhes: ' + esc(it.titulo) + '">'
+          + '<img src="' + esc(capa) + '" alt="' + esc(it.titulo) + '" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />'
+          + '<span class="ph" hidden>[FOTO: ' + esc(it.titulo) + ']</span>'
+          + '</button>' + seloHtml + '</figure>'
+          + '<div class="prop-body">'
+          + '<span class="where">' + esc(it.local) + '</span>'
+          + '<h3>' + esc(it.titulo) + '</h3>'
+          + '<p class="was">' + wasHtml + '</p>'
+          + '<p class="now">' + esc(it.precoAtual) + notaHtml + '</p>'
+          + whyHtml
+          + '<p class="desc">' + esc(it.descricao) + '</p>'
+          + '<div class="specs">' + specsHtml + '</div>'
+          + '<div class="prop-actions">'
+          + '<a class="btn btn-mata wa-link" data-track="click_whatsapp_imovel" data-imovel="' + esc(it.titulo) + '" target="_blank" rel="noopener" href="' + esc(waUrl(waMsg)) + '">' + esc(waLabel) + '</a>'
+          + '<button class="btn btn-line js-dossie" type="button">Ver mais</button>'
+          + '</div>'
+          + '</div>'
+          + '</article>';
+      }).join('');
+
+      var listings = IMOVEIS_ORDENADOS.filter(function (it) { return it.status !== 'vendido'; }).map(function (it) {
+        var obj = {
+          '@type': 'RealEstateListing',
+          name: it.titulo,
+          description: it.descricao,
+          url: 'https://ronicorretor.vercel.app/#imovel-' + it.slug,
+          image: it.fotos && it.fotos[0] ? 'https://ronicorretor.vercel.app/' + it.fotos[0] : undefined,
+          address: { '@type': 'PostalAddress', addressLocality: 'Caruaru', addressRegion: 'PE', addressCountry: 'BR' }
+        };
+        if (it.preco > 0) {
+          obj.offers = { '@type': 'Offer', price: it.preco, priceCurrency: 'BRL', availability: it.status === 'reservado' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock' };
+        }
+        return obj;
+      });
+      if (listings.length) {
+        var ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: listings });
+        document.head.appendChild(ld);
+      }
+    })();
+
     document.querySelectorAll('.wa-link').forEach(function (a) {
       a.addEventListener('click', function () { track(a.getAttribute('data-track') || 'click_whatsapp', { imovel: a.getAttribute('data-imovel') || undefined }); });
     });
@@ -740,16 +688,22 @@
     /* ---------- Filtros de imóveis (busca do hero + filtros da vitrine) ---------- */
     var state = { tipo: 'all', bairro: 'all', faixa: 'all' };
     function applyFilters(scroll) {
-      var visible = 0;
+      var visible = 0, openCount = 0;
       document.querySelectorAll('#propGrid .prop').forEach(function (card) {
         var ok = (state.tipo === 'all' || card.getAttribute('data-tipo') === state.tipo)
           && (state.bairro === 'all' || card.getAttribute('data-bairro') === state.bairro)
           && (state.faixa === 'all' || card.getAttribute('data-faixa') === state.faixa);
         card.style.display = ok ? '' : 'none';
-        if (ok) { visible++; }
+        if (ok) {
+          visible++;
+          if (card.getAttribute('data-status') !== 'vendido') openCount++;
+        }
       });
       document.getElementById('emptyState').hidden = visible > 0;
-      document.getElementById('resultCount').textContent = visible === 1 ? '1 oportunidade aberta' : visible + ' oportunidades abertas';
+      var cntEl = document.getElementById('resultCount');
+      if (visible === 0) { cntEl.textContent = '0 oportunidades abertas'; }
+      else if (openCount === visible) { cntEl.textContent = visible === 1 ? '1 oportunidade aberta' : visible + ' oportunidades abertas'; }
+      else { cntEl.textContent = openCount + (openCount === 1 ? ' aberta' : ' abertas') + ' · ' + (visible - openCount) + ' vendido(s)'; }
       document.querySelectorAll('#imoveis .chip').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-tipo') === state.tipo); });
       document.getElementById('fBairroFiltro').value = state.bairro;
       document.getElementById('fFaixaFiltro').value = state.faixa;
@@ -831,14 +785,6 @@
     }
   </script>
 
-  <!-- Lightbox fullscreen para fotos dos imóveis -->
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lightbox-close" id="lbClose" type="button" aria-label="Fechar foto em tela cheia">×</button>
-    <div class="lightbox-stage" role="dialog" aria-modal="true" aria-label="Visualização da foto em tela cheia">
-      <img class="lightbox-img" id="lbImg" src="" alt="" />
-    </div>
-  </div>
-
   <script>
     /* ---------- Complementos de interface (aditivos, não alteram a lógica acima) ---------- */
     (function () {
@@ -874,67 +820,210 @@
         });
       });
 
-      /* Modal de detalhes do imóvel (lê os dados do próprio card) */
-      var modal = document.getElementById('dossie'), lastFocus = null, currentPreco = 0;
-      function txt(card, sel) { var el = card.querySelector(sel); return el ? el.textContent.trim() : ''; }
-      function openDossie(card) {
-        lastFocus = document.activeElement;
-        var modalImg = card.getAttribute('data-modal-img');
-        var img = card.querySelector('.fig-btn img:not([hidden])');
-        var ph = card.querySelector('.fig-btn .ph');
-        var dMedia = document.getElementById('dMedia');
-        if (modalImg) {
-          var fallbackHtml = img ? img.outerHTML : (ph ? ph.outerHTML : '');
-          dMedia.innerHTML = '<img src="' + modalImg + '" alt="' + (txt(card, 'h3') || 'Imóvel') + '" /><div class="d-fb" hidden>' + fallbackHtml + '</div>';
-          var mImg = dMedia.querySelector('img');
-          var mFb = dMedia.querySelector('.d-fb');
-          mImg.addEventListener('error', function () {
-            mImg.hidden = true;
-            if (mFb) { mFb.hidden = false; mFb.style.height = '100%'; }
-          });
-        } else {
-          dMedia.innerHTML = img ? img.outerHTML : (ph ? ph.outerHTML : '');
+      /* Modal de detalhes do imóvel (galeria, link próprio, mapa sob demanda e foco preso) */
+      var modal = document.getElementById('dossie'), lastFocus = null, currentPreco = 0, currentItem = null;
+      var dMedia = document.getElementById('dMedia');
+      var dMapBtn = document.getElementById('dMapBtn'), dMap = document.getElementById('dMap');
+      var dShare = document.getElementById('dShare'), dShareTxt = document.getElementById('dShareTxt');
+      var galPhotos = [], galIdx = 0;
+
+      function renderGallery() {
+        var slides = dMedia.querySelectorAll('.modal-gal-slide');
+        if (!slides.length) return;
+        galIdx = (galIdx + slides.length) % slides.length;
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === galIdx); });
+        var prev = dMedia.querySelector('.modal-gal-btn.prev');
+        var next = dMedia.querySelector('.modal-gal-btn.next');
+        var cnt = dMedia.querySelector('.modal-gal-count');
+        var multi = slides.length > 1;
+        if (prev) prev.hidden = !multi;
+        if (next) next.hidden = !multi;
+        if (cnt) {
+          cnt.hidden = !multi;
+          cnt.textContent = (galIdx + 1) + ' / ' + slides.length;
         }
-        document.getElementById('dWhere').textContent = txt(card, '.where');
-        document.getElementById('dTitle').textContent = txt(card, 'h3');
-        var was = txt(card, '.was').replace(/\u00a0/g, '').trim();
-        var dWas = document.getElementById('dWas'); dWas.textContent = was; dWas.hidden = !was;
-        document.getElementById('dNow').innerHTML = card.querySelector('.now').innerHTML;
-        var why = card.querySelector('.why'), dWhy = document.getElementById('dWhy');
-        if (why) { dWhy.innerHTML = why.innerHTML; dWhy.hidden = false; } else { dWhy.hidden = true; }
-        document.getElementById('dDesc').textContent = txt(card, '.desc');
-        document.getElementById('dSpecs').innerHTML = card.querySelector('.specs') ? card.querySelector('.specs').innerHTML : '';
-        var wa = card.querySelector('.wa-link'), dWa = document.getElementById('dWa');
-        dWa.href = wa.href; dWa.setAttribute('data-imovel', wa.getAttribute('data-imovel') || '');
-        currentPreco = parseFloat(card.getAttribute('data-preco')) || 0;
-        document.getElementById('dSim').hidden = !currentPreco;
+      }
+
+      function buildGallery(item) {
+        galPhotos = (item.fotos || []).slice();
+        galIdx = 0;
+        if (!galPhotos.length) {
+          dMedia.innerHTML = '<div class="ph">[FOTO: ' + esc(item.titulo) + ']</div>';
+          return;
+        }
+        var slidesHtml = galPhotos.map(function (src, i) {
+          return '<div class="modal-gal-slide' + (i === 0 ? ' active' : '') + '"><img src="' + esc(src) + '" alt="' + esc(item.titulo) + ' — foto ' + (i + 1) + '" /></div>';
+        }).join('');
+        dMedia.innerHTML = '<div class="modal-gallery">' + slidesHtml
+          + '<button class="modal-gal-btn prev" type="button" aria-label="Foto anterior" hidden>‹</button>'
+          + '<button class="modal-gal-btn next" type="button" aria-label="Próxima foto" hidden>›</button>'
+          + '<span class="modal-gal-count" hidden></span>'
+          + '</div>';
+        dMedia.querySelectorAll('.modal-gal-slide img').forEach(function (imgEl) {
+          imgEl.addEventListener('error', function () {
+            var slide = imgEl.parentElement;
+            if (!slide) return;
+            var badSrc = imgEl.getAttribute('src');
+            galPhotos = galPhotos.filter(function (s) { return s !== badSrc; });
+            slide.remove();
+            if (!dMedia.querySelectorAll('.modal-gal-slide').length) {
+              dMedia.innerHTML = '<div class="ph">[FOTO: ' + esc(item.titulo) + ']</div>';
+            } else {
+              renderGallery();
+            }
+          });
+        });
+        var prevBtn = dMedia.querySelector('.modal-gal-btn.prev');
+        var nextBtn = dMedia.querySelector('.modal-gal-btn.next');
+        if (prevBtn) prevBtn.addEventListener('click', function (e) { e.stopPropagation(); galIdx--; renderGallery(); });
+        if (nextBtn) nextBtn.addEventListener('click', function (e) { e.stopPropagation(); galIdx++; renderGallery(); });
+        renderGallery();
+      }
+
+      function openDossie(itemOrCard, skipHash) {
+        var item = itemOrCard && itemOrCard.slug ? itemOrCard : (itemOrCard && IMOVEL_POR_SLUG[itemOrCard.getAttribute('data-slug')]);
+        if (!item) return;
+        lastFocus = document.activeElement;
+        currentItem = item;
+        buildGallery(item);
+
+        var statusLabel = item.status === 'vendido' ? ' · VENDIDO' : (item.status === 'reservado' ? ' · RESERVADO' : '');
+        document.getElementById('dWhere').textContent = (item.local || '') + statusLabel;
+        document.getElementById('dTitle').textContent = item.titulo || '';
+        var dWas = document.getElementById('dWas');
+        dWas.textContent = item.precoAntigo || '';
+        dWas.hidden = !item.precoAntigo;
+        document.getElementById('dNow').innerHTML = esc(item.precoAtual) + (item.precoNota ? ' <small>' + esc(item.precoNota) + '</small>' : '');
+        var dWhy = document.getElementById('dWhy');
+        if (item.diferencial && item.diferencial.texto) {
+          dWhy.innerHTML = (item.diferencial.titulo ? '<b>' + esc(item.diferencial.titulo) + ':</b> ' : '') + esc(item.diferencial.texto);
+          dWhy.hidden = false;
+        } else { dWhy.hidden = true; }
+        document.getElementById('dDesc').textContent = item.descricao || '';
+        document.getElementById('dSpecs').innerHTML = (item.specs || []).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('');
+
+        var waMsg = item.status === 'vendido'
+          ? 'Oi Roni! Vi no site que o imóvel "' + itTitle(item) + '" já foi vendido. Tem algum parecido nessa faixa?'
+          : ((item.whatsapp && item.whatsapp.mensagem) || 'Oi Roni! Tenho interesse em: ' + item.titulo);
+        var dWa = document.getElementById('dWa');
+        dWa.href = waUrl(waMsg);
+        dWa.setAttribute('data-imovel', item.titulo || '');
+
+        currentPreco = parseFloat(item.preco) || 0;
+        document.getElementById('dSim').hidden = !currentPreco || item.status === 'vendido';
+
+        if (dMap && dMapBtn) {
+          dMap.hidden = true;
+          dMap.innerHTML = '';
+          dMapBtn.hidden = !item.mapa;
+          dMapBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (dShareTxt) dShareTxt.textContent = 'Compartilhar imóvel';
+
+        if (!skipHash && window.history && history.replaceState) {
+          history.replaceState(null, '', '#imovel-' + item.slug);
+        }
+
         modal.hidden = false;
         requestAnimationFrame(function () { modal.classList.add('open'); });
         document.body.style.overflow = 'hidden';
         document.getElementById('dClose').focus();
-        track('abrir_detalhes', { imovel: wa.getAttribute('data-imovel') || undefined });
+        track('abrir_detalhes', { imovel: item.titulo || undefined });
       }
-      function closeDossie() {
+      function itTitle(item) { return (item && item.titulo) || ''; }
+      function closeDossie(skipHash) {
         modal.classList.remove('open');
         document.body.style.overflow = '';
+        if (dMap) { dMap.hidden = true; dMap.innerHTML = ''; }
+        if (dMapBtn) { dMapBtn.setAttribute('aria-expanded', 'false'); }
+        if (!skipHash && window.location.hash.indexOf('#imovel-') === 0 && window.history && history.replaceState) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
         setTimeout(function () { modal.hidden = true; }, reduce ? 0 : 200);
         if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
       }
+
       document.querySelectorAll('#propGrid .prop').forEach(function (card) {
         card.querySelectorAll('.js-dossie').forEach(function (btn) { btn.addEventListener('click', function () { openDossie(card); }); });
       });
-      document.getElementById('dMedia').addEventListener('click', function (e) {
+      dMedia.addEventListener('click', function (e) {
+        if (e.target.closest('.modal-gal-btn')) return;
         var img = e.target.closest('img');
         if (img && !img.hidden && img.getAttribute('src')) {
-          openLightbox(img.getAttribute('src'), img.getAttribute('alt') || '');
+          var src = img.getAttribute('src');
+          var idx = Math.max(0, galPhotos.indexOf(src));
+          openLightbox(galPhotos.length ? galPhotos : [src], idx, currentItem ? currentItem.titulo : '');
         }
+      });
+
+      if (dMapBtn && dMap) {
+        dMapBtn.addEventListener('click', function () {
+          if (!currentItem || !currentItem.mapa) return;
+          var opening = dMap.hidden;
+          dMap.hidden = !opening;
+          dMapBtn.setAttribute('aria-expanded', String(opening));
+          if (opening && !dMap.querySelector('iframe')) {
+            var q = encodeURIComponent(currentItem.mapa);
+            dMap.innerHTML = '<iframe title="Região aproximada: ' + esc(currentItem.mapa) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + q + '&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>'
+              + '<p class="modal-map-note">Região aproximada (' + esc(currentItem.mapa) + ') — endereço completo enviado na visita.</p>';
+            track('ver_mapa_imovel', { imovel: currentItem.titulo });
+          }
+        });
+      }
+
+      if (dShare) {
+        dShare.addEventListener('click', function () {
+          if (!currentItem) return;
+          var base = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+            ? (window.location.origin + window.location.pathname)
+            : 'https://ronicorretor.vercel.app/';
+          var shareUrl = base + '#imovel-' + currentItem.slug;
+          track('compartilhar_imovel', { imovel: currentItem.titulo });
+          if (navigator.share) {
+            navigator.share({ title: currentItem.titulo + ' — Roni Oliveira', text: currentItem.local + ' · ' + currentItem.precoAtual, url: shareUrl }).catch(function () { });
+            return;
+          }
+          function copiedFeedback() {
+            if (!dShareTxt) return;
+            dShareTxt.textContent = 'Link copiado!';
+            setTimeout(function () { dShareTxt.textContent = 'Compartilhar imóvel'; }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(copiedFeedback).catch(function () { });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); copiedFeedback(); } catch (err) { }
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      function checkHashImovel() {
+        var h = window.location.hash || '';
+        if (h.indexOf('#imovel-') === 0) {
+          var slug = h.slice(8);
+          if (IMOVEL_POR_SLUG[slug]) { openDossie(IMOVEL_POR_SLUG[slug], true); }
+        }
+      }
+      checkHashImovel();
+      window.addEventListener('hashchange', function () {
+        var h = window.location.hash || '';
+        if (h.indexOf('#imovel-') === 0) { checkHashImovel(); }
+        else if (!modal.hidden) { closeDossie(true); }
       });
 
       /* Lightbox fullscreen responsivo: 1 clique no desktop, 2 toques e pinça no mobile */
       var lb = document.getElementById('lightbox');
       var lbImg = document.getElementById('lbImg');
       var lbClose = document.getElementById('lbClose');
+      var lbPrev = document.getElementById('lbPrev');
+      var lbNext = document.getElementById('lbNext');
+      var lbCount = document.getElementById('lbCount');
       var lbLastFocus = null;
+      var lbPhotos = [], lbIdx = 0, lbAlt = '';
       var lbZoomed = false, lbCurScale = 1, lbDefScale = 2.2, lbPanX = 0, lbPanY = 0;
       var lbLastTap = 0, lbLastTouchAt = 0;
       var lbDragging = false, lbMoved = false, lbStartX = 0, lbStartY = 0, lbBaseX = 0, lbBaseY = 0;
@@ -996,12 +1085,27 @@
         var dy = t2.clientY - t1.clientY;
         return Math.sqrt(dx * dx + dy * dy);
       }
-      function openLightbox(src, alt) {
-        if (!lb || !lbImg || !src) return;
-        lbLastFocus = document.activeElement;
+      function updateLbSlide() {
+        if (!lbImg || !lbPhotos.length) return;
+        lbIdx = (lbIdx + lbPhotos.length) % lbPhotos.length;
         resetLbZoom();
-        lbImg.src = src;
-        lbImg.alt = alt || 'Foto do imóvel';
+        lbImg.src = lbPhotos[lbIdx];
+        lbImg.alt = (lbAlt || 'Foto do imóvel') + (lbPhotos.length > 1 ? ' (' + (lbIdx + 1) + ' de ' + lbPhotos.length + ')' : '');
+        var multi = lbPhotos.length > 1;
+        if (lbPrev) lbPrev.hidden = !multi;
+        if (lbNext) lbNext.hidden = !multi;
+        if (lbCount) {
+          lbCount.hidden = !multi;
+          lbCount.textContent = (lbIdx + 1) + ' / ' + lbPhotos.length;
+        }
+      }
+      function openLightbox(photosOrSrc, startIdx, alt) {
+        if (!lb || !lbImg || !photosOrSrc) return;
+        lbLastFocus = document.activeElement;
+        lbPhotos = Array.isArray(photosOrSrc) ? photosOrSrc.slice() : [photosOrSrc];
+        lbIdx = typeof startIdx === 'number' ? startIdx : 0;
+        lbAlt = typeof startIdx === 'string' ? startIdx : (alt || '');
+        updateLbSlide();
         lb.hidden = false;
         requestAnimationFrame(function () { lb.classList.add('open'); });
         document.body.style.overflow = 'hidden';
@@ -1112,18 +1216,37 @@
         });
       }
       if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', function (e) { e.stopPropagation(); lbIdx--; updateLbSlide(); });
+      if (lbNext) lbNext.addEventListener('click', function (e) { e.stopPropagation(); lbIdx++; updateLbSlide(); });
       if (lb) {
         lb.addEventListener('click', function (e) {
           if (e.target === lb || e.target.classList.contains('lightbox-stage')) { closeLightbox(); }
         });
       }
 
-      document.getElementById('dClose').addEventListener('click', closeDossie);
+      function trapFocus(container, e) {
+        if (e.key !== 'Tab') return;
+        var els = Array.prototype.slice.call(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+        if (!els.length) return;
+        var first = els[0], last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+
+      document.getElementById('dClose').addEventListener('click', function () { closeDossie(); });
       modal.addEventListener('click', function (e) { if (e.target === modal) { closeDossie(); } });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          if (lb && !lb.hidden) { closeLightbox(); return; }
-          if (!modal.hidden) { closeDossie(); }
+        if (lb && !lb.hidden) {
+          if (e.key === 'Escape') { closeLightbox(); return; }
+          if (e.key === 'ArrowLeft' && lbPhotos.length > 1) { lbIdx--; updateLbSlide(); return; }
+          if (e.key === 'ArrowRight' && lbPhotos.length > 1) { lbIdx++; updateLbSlide(); return; }
+          trapFocus(lb, e);
+          return;
+        }
+        if (!modal.hidden) {
+          if (e.key === 'Escape') { closeDossie(); return; }
+          trapFocus(modal, e);
         }
       });
       document.getElementById('dSim').addEventListener('click', function () {
